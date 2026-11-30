@@ -75,12 +75,12 @@ function PassengerCard({ number, role, person, side }: PassengerCardProps) {
         </div>
       </div>
 
-      {/* Body - HORIZONTAL LAYOUT ALWAYS - v2 */}
+      {/* Body - ALWAYS HORIZONTAL - INLINE STYLE */}
       <div className="p-4 sm:p-6">
         <div className="flex flex-row gap-3 sm:gap-4 md:gap-6">
           
-          {/* Photo Column - 40% mobile, 50% desktop */}
-          <div className="w-2/5 md:w-1/2 flex-shrink-0">
+          {/* Photo Column - INLINE WIDTH 40% mobile, 50% desktop */}
+          <div style={{ width: 'clamp(35%, 40%, 45%)' }} className="flex-shrink-0">
             <div className="relative group">
               <div className={`relative w-full aspect-[3/4] overflow-hidden ${side === 'left' ? 'clip-passport-left' : 'clip-passport-right'}`} style={{ background: '#E8DED2' }}>
                 <Image 
@@ -101,8 +101,8 @@ function PassengerCard({ number, role, person, side }: PassengerCardProps) {
             </div>
           </div>
 
-          {/* Info Column - 60% mobile, 50% desktop */}
-          <div className="w-3/5 md:w-1/2 flex flex-col justify-center">
+          {/* Info Column - INLINE WIDTH 60% mobile, 50% desktop */}
+          <div style={{ width: 'clamp(55%, 60%, 65%)' }} className="flex flex-col justify-center">
             <div className="space-y-2 sm:space-y-3 md:space-y-4">
               
               {/* Full Name */}
