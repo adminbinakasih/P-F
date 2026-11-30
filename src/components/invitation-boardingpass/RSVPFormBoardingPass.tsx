@@ -1,10 +1,10 @@
 'use client';
 
+// CACHE-BUST v3.0 - 2024-11-30T13:30:00.000Z - localStorage ONLY implementation
+
 import React, { useState } from 'react';
 import { Luggage, Users, MessageSquare, Check, Loader2 } from 'lucide-react';
 import { MiniBarcodePattern } from './BarcodePattern';
-
-// RENAMED FILE - FORCE WEBPACK NEW BUNDLE HASH - v3.0
 
 interface RSVPBoardingPassProps {
   guestName?: string;

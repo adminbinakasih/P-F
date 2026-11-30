@@ -1,5 +1,7 @@
 'use client';
 
+// CACHE-BUST v3.0 - 2024-11-30T13:30:00.000Z - localStorage ONLY implementation
+
 import React, { useState, useEffect } from 'react';
 import { InvitationData } from '@/lib/types';
 import HeroBoardingPass from './HeroBoardingPass';
@@ -12,8 +14,6 @@ import WishesBoardingPass from './WishesBoardingPass';
 import GiftBoardingPass from './GiftBoardingPass';
 import FooterBoardingPass from './FooterBoardingPass';
 import BarcodePattern from './BarcodePattern';
-
-// Force rebuild v2 - localStorage only, no API
 
 interface BoardingPassInvitationProps {
   data: InvitationData;
