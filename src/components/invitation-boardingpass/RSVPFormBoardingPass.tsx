@@ -4,13 +4,13 @@ import React, { useState } from 'react';
 import { Luggage, Users, MessageSquare, Check, Loader2 } from 'lucide-react';
 import { MiniBarcodePattern } from './BarcodePattern';
 
-// Force rebuild - v2.0 localStorage only
+// RENAMED FILE - FORCE WEBPACK NEW BUNDLE HASH - v3.0
 
 interface RSVPBoardingPassProps {
   guestName?: string;
 }
 
-export default function RSVPBoardingPass({ guestName = '' }: RSVPBoardingPassProps) {
+export default function RSVPFormBoardingPass({ guestName = '' }: RSVPBoardingPassProps) {
   const [formData, setFormData] = useState({
     name: guestName,
     attendance: '',

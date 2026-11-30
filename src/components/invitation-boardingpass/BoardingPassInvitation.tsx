@@ -7,7 +7,7 @@ import CoupleBoardingPass from './CoupleBoardingPass';
 import EventBoardingPass from './EventBoardingPass';
 import StoryBoardingPass from './StoryBoardingPass';
 import GalleryBoardingPass from './GalleryBoardingPass';
-import RSVPBoardingPass from './RSVPBoardingPass';
+import RSVPBoardingPass from './RSVPFormBoardingPass';
 import WishesBoardingPass from './WishesBoardingPass';
 import GiftBoardingPass from './GiftBoardingPass';
 import FooterBoardingPass from './FooterBoardingPass';

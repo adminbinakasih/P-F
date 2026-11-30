@@ -61,6 +61,8 @@ export interface Wish {
   message: string
   createdAt: string
   avatar?: string
+  attendance?: 'hadir' | 'tidak-hadir'
+  guestCount?: number
 }
 
 export interface GiftAccount {
