@@ -74,11 +74,11 @@ function PassengerCard({ number, role, person, side }: PassengerCardProps) {
         </div>
       </div>
 
-      {/* Body - Photo & Info Side by Side */}
-      <div className="p-6 flex flex-col md:flex-row gap-6">
+      {/* Body - Photo & Info Side by Side (ALWAYS HORIZONTAL) */}
+      <div className="p-6 flex flex-row gap-4">
         
-        {/* Photo - Left Side */}
-        <div className="relative group md:w-1/2">
+        {/* Photo - Left Side (40% width on mobile, 50% on desktop) */}
+        <div className="relative group w-[40%] md:w-1/2 flex-shrink-0">
           <div className={`relative w-full aspect-[3/4] overflow-hidden ${side === 'left' ? 'clip-passport-left' : 'clip-passport-right'}`} style={{ background: '#E8DED2' }}>
             <Image 
               src={person.photo} 
@@ -96,42 +96,42 @@ function PassengerCard({ number, role, person, side }: PassengerCardProps) {
           </div>
         </div>
 
-        {/* Passenger Details - Right Side */}
-        <div className="space-y-4 md:w-1/2 flex flex-col justify-center">
+        {/* Passenger Details - Right Side (60% width on mobile, 50% on desktop) */}
+        <div className="space-y-3 md:space-y-4 w-[60%] md:w-1/2 flex flex-col justify-center">
           
           {/* Full Name */}
           <div>
-            <p className="text-xs text-[#8B7355] tracking-[0.2em] uppercase mb-2 font-bold">Full Name</p>
-            <p className="text-xl md:text-2xl text-[#2C2416] font-bold leading-tight" style={{ fontFamily: 'var(--font-poppins)' }}>
+            <p className="text-[10px] md:text-xs text-[#8B7355] tracking-[0.2em] uppercase mb-1 md:mb-2 font-bold">Full Name</p>
+            <p className="text-sm md:text-xl lg:text-2xl text-[#2C2416] font-bold leading-tight" style={{ fontFamily: 'var(--font-poppins)' }}>
               {person.fullName}
             </p>
           </div>
 
           {/* Divider */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#D4C5B9] to-transparent" />
-            <div className="text-xs text-[#8B7355] tracking-[0.3em] font-bold">❖</div>
+            <div className="text-[10px] md:text-xs text-[#8B7355] tracking-[0.3em] font-bold">❖</div>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#D4C5B9] to-transparent" />
           </div>
 
           {/* Parents */}
           <div>
-            <p className="text-xs text-[#8B7355] tracking-[0.2em] uppercase mb-2 font-bold">Son/Daughter of</p>
-            <p className="text-base text-[#2C2416] font-bold" style={{ fontFamily: 'var(--font-poppins)' }}>
+            <p className="text-[10px] md:text-xs text-[#8B7355] tracking-[0.2em] uppercase mb-1 md:mb-2 font-bold">Son/Daughter of</p>
+            <p className="text-xs md:text-base text-[#2C2416] font-bold" style={{ fontFamily: 'var(--font-poppins)' }}>
               {person.father}
             </p>
-            <p className="text-base text-[#2C2416] font-bold" style={{ fontFamily: 'var(--font-poppins)' }}>
+            <p className="text-xs md:text-base text-[#2C2416] font-bold" style={{ fontFamily: 'var(--font-poppins)' }}>
               & {person.mother}
             </p>
           </div>
 
           {/* Passport Number (Instagram) */}
           {person.instagram && (
-            <div className="bg-[#F5EFE7] p-4 rounded-lg border border-[#D4C5B9]">
+            <div className="bg-[#F5EFE7] p-2 md:p-4 rounded-lg border border-[#D4C5B9]">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] text-[#8B7355] tracking-[0.2em] uppercase mb-1 font-bold">Passport ID</p>
-                  <p className="text-sm text-[#2C2416] font-mono font-bold">
+                  <p className="text-[8px] md:text-[10px] text-[#8B7355] tracking-[0.2em] uppercase mb-1 font-bold">Passport ID</p>
+                  <p className="text-[10px] md:text-sm text-[#2C2416] font-mono font-bold">
                     {person.instagram.replace('@', '').toUpperCase().padEnd(12, 'X')}
                   </p>
                 </div>
