@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { getInvitationBySlug } from '@/lib/data'
 import { BoardingPassInvitation } from '@/components/invitation-boardingpass'
 
-// Force dynamic rendering to prevent aggressive caching
+// FORCE REBUILD - v4.0 - INLINE STYLE HORIZONTAL LAYOUT
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export const fetchCache = 'force-no-store'
+export const runtime = 'nodejs'
 
 interface Props {
   params: Promise<{ slug: string }>
