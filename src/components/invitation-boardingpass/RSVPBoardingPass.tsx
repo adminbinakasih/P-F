@@ -18,7 +18,7 @@ export default function RSVPBoardingPass({ guestName = '' }: RSVPBoardingPassPro
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     // Validation
@@ -29,56 +29,37 @@ export default function RSVPBoardingPass({ guestName = '' }: RSVPBoardingPassPro
     
     setIsSubmitting(true);
 
-    try {
-      // Save to localStorage immediately (guaranteed to work)
-      const newWish = {
-        id: Date.now().toString(),
-        name: formData.name,
-        message: formData.message || '',
-        attendance: formData.attendance,
-        createdAt: new Date().toISOString()
-      };
-      
-      const wishes = JSON.parse(localStorage.getItem('wedding-wishes') || '[]');
-      wishes.unshift(newWish); // Add to beginning
-      localStorage.setItem('wedding-wishes', JSON.stringify(wishes));
-      
-      // Trigger wishes refresh
-      window.dispatchEvent(new Event('wishes-updated'));
-      
-      // Show success
-      setIsSubmitted(true);
-      
-      // Try to save to API in background (non-blocking)
-      fetch('/api/rsvp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          attendance: formData.attendance,
-          guestCount: parseInt(formData.guestCount),
-          message: formData.message,
-          invitationSlug: 'elianser-esra',
-        }),
-      }).catch(err => console.log('API save failed (non-critical):', err));
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setFormData({
-          name: guestName,
-          attendance: '',
-          guestCount: '1',
-          message: ''
-        });
-      }, 3000);
-      
-    } catch (error) {
-      console.error('Submit error:', error);
-      alert('Terjadi kesalahan. Silakan coba lagi.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Save to localStorage (guaranteed to work)
+    const newWish = {
+      id: Date.now().toString(),
+      name: formData.name,
+      message: formData.message || '',
+      attendance: formData.attendance,
+      guestCount: parseInt(formData.guestCount),
+      createdAt: new Date().toISOString()
+    };
+    
+    const wishes = JSON.parse(localStorage.getItem('wedding-wishes') || '[]');
+    wishes.unshift(newWish);
+    localStorage.setItem('wedding-wishes', JSON.stringify(wishes));
+    
+    // Trigger wishes refresh
+    window.dispatchEvent(new Event('wishes-updated'));
+    
+    // Show success
+    setIsSubmitted(true);
+    setIsSubmitting(false);
+    
+    // Reset form after 3 seconds
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        name: guestName,
+        attendance: '',
+        guestCount: '1',
+        message: ''
+      });
+    }, 3000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
