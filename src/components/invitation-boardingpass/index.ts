@@ -1,6 +1,6 @@
 export { default as BoardingPassInvitation } from './BoardingPassInvitation';
 export { default as HeroBoardingPass } from './HeroBoardingPass';
-export { default as CoupleBoardingPass } from './CoupleBoardingPass';
+export { default as CoupleCardBoardingPass } from './CoupleCardBoardingPass';
 export { default as EventBoardingPass } from './EventBoardingPass';
 export { default as StoryBoardingPass } from './StoryBoardingPass';
 export { default as GalleryBoardingPass } from './GalleryBoardingPass';

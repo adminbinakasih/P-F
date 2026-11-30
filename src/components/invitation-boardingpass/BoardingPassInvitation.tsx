@@ -5,7 +5,7 @@
 import React, { useState, useEffect } from 'react';
 import { InvitationData } from '@/lib/types';
 import HeroBoardingPass from './HeroBoardingPass';
-import CoupleBoardingPass from './CoupleBoardingPass';
+import CoupleCardBoardingPass from './CoupleCardBoardingPass';
 import EventBoardingPass from './EventBoardingPass';
 import StoryBoardingPass from './StoryBoardingPass';
 import GalleryBoardingPass from './GalleryBoardingPass';
@@ -203,7 +203,7 @@ export default function BoardingPassInvitation({ data, guestName }: BoardingPass
             }
           }} 
         />
-        <CoupleBoardingPass couple={data.couple} />
+        <CoupleCardBoardingPass couple={data.couple} />
         <EventBoardingPass data={data} />
         <StoryBoardingPass data={data} />
         <GalleryBoardingPass data={data} />
