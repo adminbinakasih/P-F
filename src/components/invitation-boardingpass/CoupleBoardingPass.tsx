@@ -7,6 +7,7 @@ import type { Couple } from '@/lib/types'
 interface CoupleBoardingPassProps { couple: Couple }
 
 export default function CoupleBoardingPass({ couple }: CoupleBoardingPassProps) {
+  // v2.1 - Force horizontal mobile layout always
   return (
     <section className="section-padding relative overflow-hidden" style={{ background: '#F5EFE7' }}>
       <div className="container-luxury relative z-10">
