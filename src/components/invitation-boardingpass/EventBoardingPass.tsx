@@ -197,7 +197,8 @@ export default function EventBoardingPass({ data }: EventBoardingPassProps) {
           </h4>
           <ul className="text-sm text-amber-800 space-y-1">
             <li>• Mohon hadir tepat waktu sesuai jadwal boarding</li>
-            <li>• Pakaian: Formal — Putih & Gold</li>
+            <li>• Dress code: Bebas, rapi, dan sopan</li>
+            <li>• Silakan mengenakan pakaian sesuai kenyamanan Anda</li>
             <li>• Protokol Kesehatan tetap diterapkan</li>
             <li>• Konfirmasi kehadiran melalui RSVP sangat membantu kami</li>
           </ul>
