@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { Luggage, Users, MessageSquare, Check, Loader2 } from 'lucide-react';
 import { MiniBarcodePattern } from './BarcodePattern';
 
+// Force rebuild - v2.0 localStorage only
+
 interface RSVPBoardingPassProps {
   guestName?: string;
 }

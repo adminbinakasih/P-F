@@ -13,6 +13,8 @@ import GiftBoardingPass from './GiftBoardingPass';
 import FooterBoardingPass from './FooterBoardingPass';
 import BarcodePattern from './BarcodePattern';
 
+// Force rebuild v2 - localStorage only, no API
+
 interface BoardingPassInvitationProps {
   data: InvitationData;
   guestName?: string;
