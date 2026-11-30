@@ -19,7 +19,7 @@ export default function WishesBoardingPass() {
     
     window.addEventListener('wishes-updated', handleWishesUpdate);
     
-    // Refresh wishes every 30 seconds
+    // Refresh wishes every 30 seconds from localStorage
     const interval = setInterval(fetchWishes, 30000);
     
     return () => {
@@ -30,25 +30,13 @@ export default function WishesBoardingPass() {
 
   const fetchWishes = async () => {
     try {
-      // First, load from localStorage
+      // Load from localStorage ONLY
       const localWishes = JSON.parse(localStorage.getItem('wedding-wishes') || '[]');
       setWishes(localWishes);
-      
-      // Then try to fetch from API (optional, may fail)
-      const response = await fetch('/api/wishes?slug=elianser-esra');
-      const data = await response.json();
-      if (data.success && data.wishes && data.wishes.length > 0) {
-        // Merge with local wishes (deduplicate by message)
-        const allWishes = [...localWishes, ...data.wishes];
-        const unique = allWishes.filter((wish, index, self) => 
-          index === self.findIndex(w => w.message === wish.message && w.name === wish.name)
-        );
-        setWishes(unique);
-      }
+      setLoading(false);
     } catch (error) {
-      console.error('Failed to fetch wishes:', error);
-      // Keep localStorage wishes if API fails
-    } finally {
+      console.error('Failed to load wishes from localStorage:', error);
+      setWishes([]);
       setLoading(false);
     }
   };
